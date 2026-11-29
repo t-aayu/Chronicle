@@ -17,8 +17,24 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
+  signingConfigs {
+    create("release") {
+      val ksPath = System.getenv("CHRONICLE_KEYSTORE_FILE")
+      if (!ksPath.isNullOrBlank()) {
+        storeFile = file(ksPath)
+        storePassword = System.getenv("CHRONICLE_KEYSTORE_PASSWORD")
+        keyAlias = System.getenv("CHRONICLE_KEY_ALIAS")
+        keyPassword = System.getenv("CHRONICLE_KEY_PASSWORD")
+      }
+    }
+  }
+
   buildTypes {
     release {
+      val ksPath = System.getenv("CHRONICLE_KEYSTORE_FILE")
+      if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
+        signingConfig = signingConfigs.getByName("release")
+      }
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
