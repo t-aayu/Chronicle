@@ -2,6 +2,10 @@
 
 All notable changes to Chronicle — Officer's Journal will be documented in this file.
 
+## [0.4.1] - 2026-12-03
+### Changed
+- Updated the app launcher icon to a minimalist Material 3 design (warm cream background, gold arc and star, forest green quill, plus Android 13+ monochrome themed icon and density mipmap PNGs).
+
 ## [0.4.0-phase4] - 2026-11-29 (Phase 4)
 ### Added
 - Room Schema `v6` with explicit `MIGRATION_5_6` and exported `6.json` adding `excludeFromMemories` on `journal_entries`, timeline/activity indexes, and `chronicle_search_fts` (`FTS4 unicode61`).
